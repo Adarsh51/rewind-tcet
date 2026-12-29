@@ -6,7 +6,10 @@ CREATE TABLE IF NOT EXISTS submissions (
   group_id TEXT NOT NULL,
   subject_id TEXT NOT NULL,
   subject_name TEXT NOT NULL,
-  exam_type TEXT NOT NULL CHECK (exam_type IN ('ISE', 'MSE', 'ESE')),
+  exam_type TEXT NOT NULL CHECK (exam_type IN ('ISE', 'MSE', 'ESE', 'QB', 'NOTES', 'SOL', 'PYQ')),
+  -- If upgrading an existing table, run:
+  -- ALTER TABLE submissions DROP CONSTRAINT IF EXISTS submissions_exam_type_check;
+  -- ALTER TABLE submissions ADD CONSTRAINT submissions_exam_type_check CHECK (exam_type IN ('ISE', 'MSE', 'ESE', 'QB', 'NOTES', 'SOL', 'PYQ'));
   semester TEXT NOT NULL CHECK (semester IN ('odd', 'even')),
   year TEXT NOT NULL,
   title TEXT NOT NULL,

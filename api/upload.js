@@ -199,20 +199,23 @@ async function handler(req, res) {
     const examChoice = fields.exam_choice;
     const contributorName = fields.contributor_name ? fields.contributor_name.trim() : 'Anonymous';
 
+    function inferExamType(label) {
+      const upper = String(label || '').trim().toUpperCase();
+      if (upper.startsWith('ISE')) return 'ISE';
+      if (upper.startsWith('MSE')) return 'MSE';
+      if (upper.startsWith('ESE')) return 'ESE';
+      if (upper === 'QB' || upper.includes('QUESTION BANK')) return 'QB';
+      if (upper.includes('NOTES')) return 'NOTES';
+      if (upper === 'SOL' || upper.includes('SOLUTION')) return 'SOL';
+      return 'PYQ';
+    }
+
     if (examChoice) {
       if (!title) title = examChoice;
-      if (!examType) {
-        if (examChoice.startsWith('ISE')) examType = 'ISE';
-        else if (examChoice.startsWith('ESE')) examType = 'ESE';
-        else examType = 'PYQ';
-      }
+      if (!examType) examType = inferExamType(examChoice);
     }
     if (!title && examType) title = examType;
-    if (!examType && title) {
-      if (title.startsWith('ISE')) examType = 'ISE';
-      else if (title.startsWith('ESE')) examType = 'ESE';
-      else examType = 'PYQ';
-    }
+    if (!examType && title) examType = inferExamType(title);
 
     if (!groupId || !subjectId || !examType || !semester || !year || !title) {
       return res.status(400).json({ error: 'Please fill in all required fields.' });

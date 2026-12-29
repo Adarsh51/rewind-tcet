@@ -35,6 +35,9 @@
   --tag-ese: #2563eb; --tag-ese-bg: #e0ebff;
   --tag-mse: #d97706; --tag-mse-bg: #fdecd2;
   --tag-ise: #15803d; --tag-ise-bg: #d9f3e2;
+  --tag-qb: #7c3aed; --tag-qb-bg: #f3e8ff;
+  --tag-notes: #0d9488; --tag-notes-bg: #ccfbf1;
+  --tag-sol: #be185d; --tag-sol-bg: #fce7f3;
   --tag-pyq: #475569; --tag-pyq-bg: #e8ecf3;
 }
 [data-theme="dark"] {
@@ -53,6 +56,9 @@
   --tag-ese: #93b4ff; --tag-ese-bg: #1b2b4d;
   --tag-mse: #f0b45e; --tag-mse-bg: #3a2a12;
   --tag-ise: #74d79a; --tag-ise-bg: #11321f;
+  --tag-qb: #c4b5fd; --tag-qb-bg: #2e1f5e;
+  --tag-notes: #5eead4; --tag-notes-bg: #133834;
+  --tag-sol: #f9a8d4; --tag-sol-bg: #42172c;
   --tag-pyq: #aab4cc; --tag-pyq-bg: #222a40;
 }
 * { box-sizing: border-box; }
@@ -260,6 +266,9 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 20px 72px; }
 .tag-ese { color: var(--tag-ese); background: var(--tag-ese-bg); }
 .tag-mse { color: var(--tag-mse); background: var(--tag-mse-bg); }
 .tag-ise { color: var(--tag-ise); background: var(--tag-ise-bg); }
+.tag-qb { color: var(--tag-qb); background: var(--tag-qb-bg); }
+.tag-notes { color: var(--tag-notes); background: var(--tag-notes-bg); }
+.tag-sol { color: var(--tag-sol); background: var(--tag-sol-bg); }
 .tag-pyq { color: var(--tag-pyq); background: var(--tag-pyq-bg); }
 .dl {
   flex: none; display: inline-flex; align-items: center; gap: 7px;
@@ -720,12 +729,16 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 20px 72px; }
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Exam</label>
+            <label>Exam / Resource</label>
             <select name="exam_choice" id="upExamChoice" required>
-              <option value="">Select exam</option>
+              <option value="">Select exam or resource</option>
               <option value="ISE I" data-exam="ISE">ISE 1 (In-Sem Exam I)</option>
               <option value="ISE II" data-exam="ISE">ISE 2 (In-Sem Exam II)</option>
+              <option value="MSE" data-exam="MSE">MSE (Mid-Sem Exam)</option>
               <option value="ESE" data-exam="ESE">ESE (End-Sem Exam)</option>
+              <option value="Question Bank" data-exam="QB">Question Bank</option>
+              <option value="Notes" data-exam="NOTES">Notes</option>
+              <option value="Solutions" data-exam="SOL">Solutions</option>
             </select>
           </div>
           <div class="form-group">
@@ -742,6 +755,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 20px 72px; }
             <label>Academic Year</label>
             <select name="year" required>
               <option value="">Select year</option>
+              <option value="2023-24">2023-24</option>
               <option value="2024-25">2024-25</option>
               <option value="2025-26">2025-26</option>
               <option value="2026-27" selected>2026-27</option>
@@ -813,46 +827,56 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 20px 72px; }
      2. Add an entry to that subject's "papers" list:
           { title:"ESE 2024-25", year:"2024-25", exam:"ESE",
             sem:"odd", file:"pyqs/group1/phy/phy-ese-2024.pdf" }
-        exam: "ISE" | "MSE" | "ESE"   sem: "odd" | "even"
-   (The assets/sample.pdf entries below are placeholders — swap them in.)
+        exam: "ISE" | "MSE" | "ESE" | "QB" | "NOTES" | "SOL"   sem: "odd" | "even"
    ============================================================ */
 var SITE = {
-  tagline: "Pick your group to see subject-wise papers you can download.",
+  tagline: "Pick your group to browse PYQs, question banks & study resources.",
   groups: [
     { id: "1", name: "Group I", subjects: [
       { id: "phy", name: "Engineering Physics", papers: [
+        { title: "ESE", year: "2023-24", exam: "ESE", sem: "odd", file: "pyqs/group1/phy/phy-ese-2023-24.pdf" },
         { title: "ISE I", year: "2024-25", exam: "ISE", sem: "odd", file: "pyqs/group1/phy/phy-ise1.pdf" },
         { title: "ISE II", year: "2024-25", exam: "ISE", sem: "odd", soon: true },
+        { title: "ESE", year: "2024-25", exam: "ESE", sem: "odd", file: "pyqs/group1/phy/phy-ese-2024-25.pdf" },
         { title: "ISE I", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ISE II", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ESE", year: "2026-27", exam: "ESE", sem: "odd", soon: true } ] },
       { id: "maths", name: "Engineering Mathematics", papers: [
+        { title: "ESE", year: "2023-24", exam: "ESE", sem: "odd", file: "pyqs/group1/maths/maths-ese-2023-24.pdf" },
         { title: "ISE I", year: "2024-25", exam: "ISE", sem: "odd", file: "pyqs/group1/maths/maths-ise1.pdf" },
         { title: "ISE II", year: "2024-25", exam: "ISE", sem: "odd", soon: true },
+        { title: "ESE", year: "2024-25", exam: "ESE", sem: "odd", file: "pyqs/group1/maths/maths-ese-2024-25.pdf" },
         { title: "ISE I", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ISE II", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ESE", year: "2026-27", exam: "ESE", sem: "odd", soon: true } ] },
       { id: "bee", name: "Basic Electrical Engineering", papers: [
+        { title: "ESE", year: "2023-24", exam: "ESE", sem: "odd", file: "pyqs/group1/bee/bee-ese-2023-24.pdf" },
         { title: "ISE I", year: "2024-25", exam: "ISE", sem: "odd", file: "pyqs/group1/bee/bee-ise1.pdf" },
         { title: "ISE II", year: "2024-25", exam: "ISE", sem: "odd", soon: true },
+        { title: "ESE", year: "2024-25", exam: "ESE", sem: "odd", file: "pyqs/group1/bee/bee-ese-2024-25.pdf" },
         { title: "ISE I", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ISE II", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ESE", year: "2026-27", exam: "ESE", sem: "odd", soon: true } ] },
       { id: "egd", name: "Engineering Graphics & Design", papers: [
+        { title: "ESE", year: "2023-24", exam: "ESE", sem: "odd", file: "pyqs/group1/egd/egd-ese-2023-24.pdf" },
         { title: "ISE I", year: "2024-25", exam: "ISE", sem: "odd", file: "pyqs/group1/egd/egd-ise1.pdf" },
         { title: "ISE II", year: "2024-25", exam: "ISE", sem: "odd", soon: true },
+        { title: "ESE", year: "2024-25", exam: "ESE", sem: "odd", file: "pyqs/group1/egd/egd-ese-2024-25.pdf" },
         { title: "ISE I", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ISE II", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ESE", year: "2026-27", exam: "ESE", sem: "odd", soon: true } ] },
       { id: "eng", name: "English for General & Professional Communication", papers: [
+        { title: "ESE", year: "2023-24", exam: "ESE", sem: "odd", file: "pyqs/group1/eng/eng-ese-2023-24.pdf" },
         { title: "ISE I", year: "2024-25", exam: "ISE", sem: "odd", file: "pyqs/group1/eng/eng-ise1.pdf" },
         { title: "ISE II", year: "2024-25", exam: "ISE", sem: "odd", soon: true },
+        { title: "ESE", year: "2024-25", exam: "ESE", sem: "odd", file: "pyqs/group1/eng/eng-ese-2024-25.pdf" },
         { title: "ISE I", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ISE II", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ESE", year: "2026-27", exam: "ESE", sem: "odd", soon: true } ] }
     ] },
     { id: "2", name: "Group II", subjects: [
       { id: "chem", name: "Engineering Chemistry", papers: [
+        { title: "ESE Question Bank (200 Qs)", year: "2024-25", exam: "QB", sem: "even", file: "pyqs/group2/chem/chem-qb-ese-2024-25.pdf" },
         { title: "ISE I", year: "2025-26", exam: "ISE", sem: "odd", file: "pyqs/group2/chem/chem-ise1.pdf" },
         { title: "ISE II", year: "2025-26", exam: "ISE", sem: "odd", file: "pyqs/group2/chem/chem-ise2.pdf" },
         { title: "ESE", year: "2025-26", exam: "ESE", sem: "odd", soon: true },
@@ -860,6 +884,7 @@ var SITE = {
         { title: "ISE II", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ESE", year: "2026-27", exam: "ESE", sem: "odd", soon: true } ] },
       { id: "pps", name: "Programming for Problem Solving", papers: [
+        { title: "ESE Question Bank (200 Qs)", year: "2024-25", exam: "QB", sem: "even", file: "pyqs/group2/pps/pps-qb-ese-2024-25.pdf" },
         { title: "ISE I", year: "2025-26", exam: "ISE", sem: "odd", file: "pyqs/group2/pps/pps-ise1.pdf" },
         { title: "ISE II", year: "2025-26", exam: "ISE", sem: "odd", file: "pyqs/group2/pps/pps-ise2.pdf" },
         { title: "ESE", year: "2025-26", exam: "ESE", sem: "odd", soon: true },
@@ -874,8 +899,11 @@ var SITE = {
         { title: "ISE II", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ESE", year: "2026-27", exam: "ESE", sem: "odd", soon: true } ] },
       { id: "em", name: "Engineering Mechanics", papers: [
+        { title: "MSE Question Bank (CO1–CO3)", year: "2024-25", exam: "QB", sem: "even", file: "pyqs/group2/em/em-qb-co1-3-2024-25.pdf" },
+        { title: "ESE Question Bank (200 Qs)", year: "2024-25", exam: "QB", sem: "even", file: "pyqs/group2/em/em-qb-ese-2024-25.pdf" },
         { title: "ISE I", year: "2025-26", exam: "ISE", sem: "odd", file: "pyqs/group2/em/em-ise1.pdf" },
         { title: "ISE II", year: "2025-26", exam: "ISE", sem: "odd", file: "pyqs/group2/em/em-ise2.pdf" },
+        { title: "Question Bank (CO1–CO3)", year: "2025-26", exam: "QB", sem: "odd", file: "pyqs/group2/em/em-qb-2025-26.pdf" },
         { title: "ESE", year: "2025-26", exam: "ESE", sem: "odd", soon: true },
         { title: "ISE I", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ISE II", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
@@ -883,6 +911,7 @@ var SITE = {
       { id: "iks", name: "Introduction to Indian Knowledge System", papers: [
         { title: "ISE I", year: "2025-26", exam: "ISE", sem: "odd", file: "pyqs/group2/iks/iks-ise1.pdf" },
         { title: "ISE II", year: "2025-26", exam: "ISE", sem: "odd", file: "pyqs/group2/iks/iks-ise2.pdf" },
+        { title: "QB Solutions (Mod 4 & 5)", year: "2025-26", exam: "SOL", sem: "odd", file: "pyqs/group2/iks/iks-qb-solutions-2025-26.pdf" },
         { title: "ESE", year: "2025-26", exam: "ESE", sem: "odd", soon: true },
         { title: "ISE I", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
         { title: "ISE II", year: "2026-27", exam: "ISE", sem: "odd", soon: true },
@@ -1018,10 +1047,13 @@ function renderSubject(g, s, initialYear) {
     availableYears = ['2026-27', '2025-26'];
   }
 
-  // Active year: URL param > first available year
+  // Active year: URL param > newest year with live papers > first available year
+  var newestLiveYear = availableYears.find(function (yr) {
+    return papers.some(function (p) { return p.year === yr && p.file && !p.soon; });
+  });
   var activeYear = (initialYear && (availableYears.indexOf(initialYear) > -1 || initialYear === 'all'))
     ? initialYear
-    : availableYears[0];
+    : (newestLiveYear || availableYears[0]);
 
   // Build year tabs HTML
   var tabsHtml = '<div class="year-tabs-wrap"><div class="year-tabs" id="yearTabs" role="tablist">';
@@ -1255,13 +1287,17 @@ function updateAvailableExams(desiredExam) {
   var exams = [
     { value: 'ISE I', exam: 'ISE', label: 'ISE 1 (In-Sem Exam I)', norm: 'ISE I' },
     { value: 'ISE II', exam: 'ISE', label: 'ISE 2 (In-Sem Exam II)', norm: 'ISE II' },
-    { value: 'ESE', exam: 'ESE', label: 'ESE (End-Sem Exam)', norm: 'ESE' }
+    { value: 'MSE', exam: 'MSE', label: 'MSE (Mid-Sem Exam)', norm: 'MSE' },
+    { value: 'ESE', exam: 'ESE', label: 'ESE (End-Sem Exam)', norm: 'ESE' },
+    { value: 'Question Bank', exam: 'QB', label: 'Question Bank', norm: 'QUESTION BANK' },
+    { value: 'Notes', exam: 'NOTES', label: 'Notes', norm: 'NOTES' },
+    { value: 'Solutions', exam: 'SOL', label: 'Solutions', norm: 'SOLUTIONS' }
   ];
 
   var targetExam = desiredExam || examSelect.value;
   var availableCount = 0;
 
-  examSelect.innerHTML = '<option value="">Select exam</option>';
+  examSelect.innerHTML = '<option value="">Select exam or resource</option>';
   exams.forEach(function (e) {
     var isPublished = existingPublished.indexOf(e.norm) > -1;
     var opt = document.createElement('option');
@@ -1289,7 +1325,7 @@ function updateAvailableExams(desiredExam) {
   if (allCompleteNotice) {
     if (groupVal && subVal && yearVal && availableCount === 0) {
       var subName = subSelect && subSelect.selectedIndex > -1 ? subSelect.options[subSelect.selectedIndex].text : 'this subject';
-      allCompleteNotice.innerHTML = '🎉 <strong>All question papers</strong> (ISE 1, ISE 2, ESE) for <strong>' + esc(subName) + ' (' + esc(yearVal) + ')</strong> are already contributed and published on Rewind! Thank you!';
+      allCompleteNotice.innerHTML = '🎉 <strong>All resources</strong> for <strong>' + esc(subName) + ' (' + esc(yearVal) + ')</strong> are already contributed and published on Rewind! Thank you!';
       allCompleteNotice.style.display = 'block';
       if (submitBtn) submitBtn.disabled = true;
     } else {
@@ -1331,8 +1367,16 @@ function openUploadModal(groupId, subjectId, examType, year, examTitle) {
     desired = 'ISE I';
   } else if (target === 'ISE II' || target === 'ISE 2' || target === 'ISE-2') {
     desired = 'ISE II';
+  } else if (target === 'MSE') {
+    desired = 'MSE';
   } else if (target === 'ESE') {
     desired = 'ESE';
+  } else if (target === 'QB' || target.indexOf('QUESTION BANK') > -1) {
+    desired = 'Question Bank';
+  } else if (target === 'NOTES') {
+    desired = 'Notes';
+  } else if (target === 'SOL' || target.indexOf('SOLUTION') > -1) {
+    desired = 'Solutions';
   }
 
   updateAvailableExams(desired);
